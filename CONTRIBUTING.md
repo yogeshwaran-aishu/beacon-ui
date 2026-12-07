@@ -1,12 +1,12 @@
-# Contributing to Aurora UI
+# Contributing to Beacon UI
 
 Thanks for helping! This guide covers the workflow and the quality bar every component must meet.
 
 ## Setup
 
 ```bash
-git clone https://github.com/OWNER/aurora-ui.git
-cd aurora-ui
+git clone https://github.com/OWNER/beacon-ui.git
+cd beacon-ui
 npm install
 npm start   # Storybook on :6006
 ```
@@ -26,24 +26,24 @@ A component is ready to merge when it meets all of these:
 **API design**
 
 - [ ] Standalone, `ChangeDetectionStrategy.OnPush`, signal `input()` / `model()` / `output()`
-- [ ] Selector prefixed `au-` (elements) or `au` (attributes). Prefer attribute components on native elements when semantics matter (see `AuButton`)
-- [ ] Inputs have sensible defaults; booleans use `booleanAttribute` so `<au-x disabled>` works
+- [ ] Selector prefixed `bc-` (elements) or `bc` (attributes). Prefer attribute components on native elements when semantics matter (see `BcButton`)
+- [ ] Inputs have sensible defaults; booleans use `booleanAttribute` so `<bc-x disabled>` works
 - [ ] Two-way state is a `model()` so it can be controlled or uncontrolled
 - [ ] Exported from `public-api.ts`, with TSDoc on the class and every public input
 
 **Accessibility**
 
 - [ ] Uses native elements where possible; otherwise follows the matching [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/) pattern
-- [ ] Fully operable with the keyboard; focus is visible (`:focus-visible` + `--au-focus-ring`) and managed on open and close
+- [ ] Fully operable with the keyboard; focus is visible (`:focus-visible` + `--bc-focus-ring`) and managed on open and close
 - [ ] Has an accessible name (the `label` / `heading` / `caption` input is `input.required`)
 - [ ] State changes that aren't visible to assistive tech are announced (live region)
-- [ ] Respects `prefers-reduced-motion` (use the `--au-duration-*` tokens)
+- [ ] Respects `prefers-reduced-motion` (use the `--bc-duration-*` tokens)
 - [ ] The spec includes `expectNoA11yViolations()` for each meaningful state (default, error, open, selected)
 - [ ] The Storybook **Accessibility** panel shows no violations in light **and** dark theme
 
 **Styling**
 
-- [ ] Only `--au-*` tokens: no hard-coded colours, spacing or radii
+- [ ] Only `--bc-*` tokens: no hard-coded colours, spacing or radii
 - [ ] New colour pairs added to `scripts/check-contrast.mjs`
 
 **Docs**

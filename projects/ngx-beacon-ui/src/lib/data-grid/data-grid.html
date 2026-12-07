@@ -1,0 +1,189 @@
+@if (filterable()) {
+  <div class="bc-grid__toolbar">
+    <label class="bc-visually-hidden" [for]="id + '-filter'">Filter {{ caption() }}</label>
+    <svg class="bc-grid__search-icon" viewBox="0 0 16 16" aria-hidden="true">
+      <circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+    <input
+      type="search"
+      class="bc-grid__filter"
+      [id]="id + '-filter'"
+      [value]="filter()"
+      [placeholder]="filterPlaceholder()"
+      [attr.aria-controls]="id + '-table'"
+      (input)="onFilter($event)"
+    />
+  </div>
+}
+
+<div class="bc-grid__scroller" role="region" tabindex="0" [attr.aria-labelledby]="captionId">
+  <table class="bc-grid__table" [id]="id + '-table'" [attr.aria-busy]="loading() || null">
+    <caption [id]="captionId" [class.bc-visually-hidden]="hideCaption()">
+      {{
+        caption()
+      }}
+    </caption>
+    <thead>
+      <tr>
+        @switch (selectionMode()) {
+          @case ('multiple') {
+            <th scope="col" class="bc-grid__select-cell">
+              <input
+                type="checkbox"
+                class="bc-grid__checkbox"
+                aria-label="Select all rows on this page"
+                [checked]="pageSelection() === 'all'"
+                [indeterminate]="pageSelection() === 'some'"
+                [disabled]="rows().length === 0"
+                (change)="toggleAllOnPage()"
+              />
+            </th>
+          }
+          @case ('single') {
+            <th scope="col" class="bc-grid__select-cell">
+              <span class="bc-visually-hidden">Selected</span>
+            </th>
+          }
+        }
+        @for (column of columns(); track column.key) {
+          <th
+            scope="col"
+            [attr.aria-sort]="ariaSort(column)"
+            [style.width]="column.width"
+            [class]="'bc-grid__align-' + (column.align ?? 'start')"
+          >
+            @if (column.sortable) {
+              <button type="button" class="bc-grid__sort" (click)="toggleSort(column)">
+                {{ column.header }}
+                <svg
+                  class="bc-grid__sort-icon"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                  [attr.data-dir]="ariaSort(column)"
+                >
+                  <path class="bc-grid__sort-up" d="M5 6.5L8 3.5l3 3" />
+                  <path class="bc-grid__sort-down" d="M5 9.5l3 3 3-3" />
+                </svg>
+              </button>
+            } @else {
+              {{ column.header }}
+            }
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @if (loading() && rows().length === 0) {
+        <tr>
+          <td class="bc-grid__message" [attr.colspan]="columnCount()">Loading…</td>
+        </tr>
+      } @else {
+        @for (row of rows(); track trackBy()(row)) {
+          <tr [class.bc-grid__row--selected]="isSelected(row)">
+            @switch (selectionMode()) {
+              @case ('multiple') {
+                <td class="bc-grid__select-cell">
+                  <input
+                    type="checkbox"
+                    class="bc-grid__checkbox"
+                    [attr.aria-label]="'Select ' + rowName(row)"
+                    [checked]="isSelected(row)"
+                    (change)="toggleRow(row)"
+                  />
+                </td>
+              }
+              @case ('single') {
+                <td class="bc-grid__select-cell">
+                  <input
+                    type="radio"
+                    class="bc-grid__checkbox"
+                    [name]="id + '-selection'"
+                    [attr.aria-label]="'Select ' + rowName(row)"
+                    [checked]="isSelected(row)"
+                    (change)="toggleRow(row)"
+                  />
+                </td>
+              }
+            }
+            @for (column of columns(); track column.key) {
+              <td [class]="'bc-grid__align-' + (column.align ?? 'start')">
+                @if (templates().get(column.key); as def) {
+                  <ng-container
+                    [ngTemplateOutlet]="def.template"
+                    [ngTemplateOutletContext]="{
+                      $implicit: row,
+                      row: row,
+                      value: cellValue(row, column),
+                    }"
+                  />
+                } @else {
+                  {{ cellText(row, column) }}
+                }
+              </td>
+            }
+          </tr>
+        } @empty {
+          <tr>
+            <td class="bc-grid__message" [attr.colspan]="columnCount()">{{ emptyMessage() }}</td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (paginated()) {
+  <div class="bc-grid__footer">
+    <label class="bc-grid__page-size">
+      Rows per page
+      <select class="bc-grid__page-size-select" (change)="onPageSize($event)">
+        @for (size of pageSizeOptions(); track size) {
+          <option [value]="size" [selected]="size === pageSize()">{{ size }}</option>
+        }
+      </select>
+    </label>
+    <span class="bc-grid__range">{{ rangeLabel() }}</span>
+    <nav class="bc-grid__pager" [attr.aria-label]="caption() + ' pagination'">
+      <button
+        type="button"
+        class="bc-grid__page-btn"
+        aria-label="First page"
+        [disabled]="currentPage() === 0"
+        (click)="goToPage(0)"
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 4L7 8l4 4M5 4v8" /></svg>
+      </button>
+      <button
+        type="button"
+        class="bc-grid__page-btn"
+        aria-label="Previous page"
+        [disabled]="currentPage() === 0"
+        (click)="goToPage(currentPage() - 1)"
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4L6 8l4 4" /></svg>
+      </button>
+      <span class="bc-grid__page-label">Page {{ currentPage() + 1 }} of {{ pageCount() }}</span>
+      <button
+        type="button"
+        class="bc-grid__page-btn"
+        aria-label="Next page"
+        [disabled]="currentPage() >= pageCount() - 1"
+        (click)="goToPage(currentPage() + 1)"
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4" /></svg>
+      </button>
+      <button
+        type="button"
+        class="bc-grid__page-btn"
+        aria-label="Last page"
+        [disabled]="currentPage() >= pageCount() - 1"
+        (click)="goToPage(pageCount() - 1)"
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4l4 4-4 4M11 4v8" /></svg>
+      </button>
+    </nav>
+  </div>
+}
+
+<div class="bc-visually-hidden" role="status" aria-live="polite">{{ status() }}</div>

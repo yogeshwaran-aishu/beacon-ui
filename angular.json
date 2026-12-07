@@ -7,20 +7,20 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "ngx-aurora-ui": {
+    "ngx-beacon-ui": {
       "projectType": "library",
-      "root": "projects/ngx-aurora-ui",
-      "sourceRoot": "projects/ngx-aurora-ui",
-      "prefix": "au",
+      "root": "projects/ngx-beacon-ui",
+      "sourceRoot": "projects/ngx-beacon-ui",
+      "prefix": "bc",
       "architect": {
         "build": {
           "builder": "@angular/build:library",
           "options": {
-            "tsConfig": "projects/ngx-aurora-ui/tsconfig.lib.json",
+            "tsConfig": "projects/ngx-beacon-ui/tsconfig.lib.json",
             "assets": [
               {
                 "glob": "**/*.css",
-                "input": "projects/ngx-aurora-ui/src/styles",
+                "input": "projects/ngx-beacon-ui/src/styles",
                 "output": "styles"
               },
               {
@@ -42,32 +42,32 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "tsConfig": "projects/ngx-aurora-ui/tsconfig.spec.json"
+            "tsConfig": "projects/ngx-beacon-ui/tsconfig.spec.json"
           }
         },
         "lint": {
           "builder": "@angular-eslint/builder:lint",
           "options": {
             "lintFilePatterns": [
-              "projects/ngx-aurora-ui/**/*.ts",
-              "projects/ngx-aurora-ui/**/*.html"
+              "projects/ngx-beacon-ui/**/*.ts",
+              "projects/ngx-beacon-ui/**/*.html"
             ],
-            "eslintConfig": "projects/ngx-aurora-ui/eslint.config.js"
+            "eslintConfig": "projects/ngx-beacon-ui/eslint.config.js"
           }
         },
         "storybook": {
           "builder": "@storybook/angular-vite:start-storybook",
           "options": {
-            "configDir": "projects/ngx-aurora-ui/.storybook",
-            "browserTarget": "ngx-aurora-ui:build",
+            "configDir": "projects/ngx-beacon-ui/.storybook",
+            "browserTarget": "ngx-beacon-ui:build",
             "port": 6006
           }
         },
         "build-storybook": {
           "builder": "@storybook/angular-vite:build-storybook",
           "options": {
-            "configDir": "projects/ngx-aurora-ui/.storybook",
-            "browserTarget": "ngx-aurora-ui:build",
+            "configDir": "projects/ngx-beacon-ui/.storybook",
+            "browserTarget": "ngx-beacon-ui:build",
             "outputDir": "storybook-static"
           }
         }

@@ -1,0 +1,176 @@
+/*
+ * Beacon UI — design tokens
+ * ---------------------------------------------------------------------------
+ * Import once in your application's global stylesheet:
+ *
+ *   @import 'ngx-beacon-ui/styles/beacon.css';
+ *
+ * Every component reads its colours, spacing, radii and motion from these
+ * custom properties, so a brand theme is just a set of overrides:
+ *
+ *   :root { --bc-color-primary: #0f766e; --bc-radius-md: 2px; }
+ *
+ * Colour pairs are checked for WCAG 2.2 AA contrast in CI
+ * (see scripts/check-contrast.mjs).
+ */
+
+:root {
+  /* Typography */
+  --bc-font-family:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --bc-font-size-sm: 0.8125rem;
+  --bc-font-size-md: 0.9375rem;
+  --bc-font-size-lg: 1.125rem;
+  --bc-font-size-xl: 1.375rem;
+  --bc-font-weight-regular: 400;
+  --bc-font-weight-medium: 500;
+  --bc-font-weight-bold: 650;
+  --bc-line-height: 1.5;
+
+  /* Spacing scale (4px base) */
+  --bc-space-1: 0.25rem;
+  --bc-space-2: 0.5rem;
+  --bc-space-3: 0.75rem;
+  --bc-space-4: 1rem;
+  --bc-space-5: 1.5rem;
+  --bc-space-6: 2rem;
+
+  /* Shape */
+  --bc-radius-sm: 4px;
+  --bc-radius-md: 8px;
+  --bc-radius-lg: 14px;
+  --bc-radius-full: 999px;
+
+  /* Control sizing */
+  --bc-control-height-sm: 2rem;
+  --bc-control-height-md: 2.5rem;
+  --bc-control-height-lg: 3rem;
+
+  /* Motion */
+  --bc-duration-fast: 120ms;
+  --bc-duration-normal: 200ms;
+  --bc-easing: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layering */
+  --bc-z-popover: 1000;
+  --bc-z-modal: 1100;
+  --bc-z-toast: 1200;
+
+  /* Colour — light (default) */
+  color-scheme: light;
+  --bc-color-bg: #ffffff;
+  --bc-color-surface: #ffffff;
+  --bc-color-surface-muted: #f5f5f4;
+  --bc-color-surface-hover: #f0efee;
+  --bc-color-text: #1c1917;
+  --bc-color-text-muted: #57534e;
+  --bc-color-border: #e7e5e4;
+  --bc-color-border-strong: #78716c;
+  --bc-color-primary: #4338ca;
+  --bc-color-primary-hover: #3730a3;
+  --bc-color-on-primary: #ffffff;
+  --bc-color-primary-subtle: #eef2ff;
+  --bc-color-danger: #b91c1c;
+  --bc-color-danger-hover: #991b1b;
+  --bc-color-on-danger: #ffffff;
+  --bc-color-danger-subtle: #fef2f2;
+  --bc-color-success: #15803d;
+  --bc-color-success-subtle: #f0fdf4;
+  --bc-color-warning: #a16207;
+  --bc-color-warning-subtle: #fefce8;
+  --bc-color-info: #0369a1;
+  --bc-color-info-subtle: #f0f9ff;
+  --bc-color-focus: #4338ca;
+  --bc-color-backdrop: rgb(12 10 9 / 0.5);
+
+  --bc-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.08);
+  --bc-shadow-md: 0 4px 12px rgb(0 0 0 / 0.1), 0 2px 4px rgb(0 0 0 / 0.06);
+  --bc-shadow-lg: 0 20px 40px rgb(0 0 0 / 0.18), 0 4px 12px rgb(0 0 0 / 0.08);
+
+  --bc-focus-ring: 0 0 0 2px var(--bc-color-surface), 0 0 0 4px var(--bc-color-focus);
+}
+
+/* Dark theme: explicit opt-in … */
+:root[data-bc-theme='dark'] {
+  color-scheme: dark;
+  --bc-color-bg: #0c0a09;
+  --bc-color-surface: #1c1917;
+  --bc-color-surface-muted: #292524;
+  --bc-color-surface-hover: #312d2a;
+  --bc-color-text: #fafaf9;
+  --bc-color-text-muted: #a8a29e;
+  --bc-color-border: #3a3633;
+  --bc-color-border-strong: #a8a29e;
+  --bc-color-primary: #a5b4fc;
+  --bc-color-primary-hover: #c7d2fe;
+  --bc-color-on-primary: #1e1b4b;
+  --bc-color-primary-subtle: #262350;
+  --bc-color-danger: #fca5a5;
+  --bc-color-danger-hover: #fecaca;
+  --bc-color-on-danger: #450a0a;
+  --bc-color-danger-subtle: #3b1414;
+  --bc-color-success: #86efac;
+  --bc-color-success-subtle: #12301c;
+  --bc-color-warning: #fde047;
+  --bc-color-warning-subtle: #332b0a;
+  --bc-color-info: #7dd3fc;
+  --bc-color-info-subtle: #0c2a3d;
+  --bc-color-focus: #a5b4fc;
+  --bc-color-backdrop: rgb(0 0 0 / 0.65);
+  --bc-shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
+  --bc-shadow-lg: 0 20px 40px rgb(0 0 0 / 0.6);
+}
+
+/* … or follow the OS when no explicit theme is set. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bc-theme]),
+  :root[data-bc-theme='system'] {
+    color-scheme: dark;
+    --bc-color-bg: #0c0a09;
+    --bc-color-surface: #1c1917;
+    --bc-color-surface-muted: #292524;
+    --bc-color-surface-hover: #312d2a;
+    --bc-color-text: #fafaf9;
+    --bc-color-text-muted: #a8a29e;
+    --bc-color-border: #3a3633;
+    --bc-color-border-strong: #a8a29e;
+    --bc-color-primary: #a5b4fc;
+    --bc-color-primary-hover: #c7d2fe;
+    --bc-color-on-primary: #1e1b4b;
+    --bc-color-primary-subtle: #262350;
+    --bc-color-danger: #fca5a5;
+    --bc-color-danger-hover: #fecaca;
+    --bc-color-on-danger: #450a0a;
+    --bc-color-danger-subtle: #3b1414;
+    --bc-color-success: #86efac;
+    --bc-color-success-subtle: #12301c;
+    --bc-color-warning: #fde047;
+    --bc-color-warning-subtle: #332b0a;
+    --bc-color-info: #7dd3fc;
+    --bc-color-info-subtle: #0c2a3d;
+    --bc-color-focus: #a5b4fc;
+    --bc-color-backdrop: rgb(0 0 0 / 0.65);
+    --bc-shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
+    --bc-shadow-lg: 0 20px 40px rgb(0 0 0 / 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --bc-duration-fast: 0ms;
+    --bc-duration-normal: 0ms;
+  }
+}
+
+/* Utilities shipped with the tokens */
+.bc-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}

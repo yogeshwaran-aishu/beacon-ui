@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Verifies that Aurora's colour tokens meet WCAG 2.2 AA contrast in every theme.
+ * Verifies that Beacon's colour tokens meet WCAG 2.2 AA contrast in every theme.
  *
  * jsdom (used by unit tests) cannot compute styles, so axe's colour-contrast rule
  * is disabled there. This script closes the gap by checking the token pairs the
@@ -12,7 +12,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const cssPath = fileURLToPath(
-  new URL('../projects/ngx-aurora-ui/src/styles/aurora.css', import.meta.url),
+  new URL('../projects/ngx-beacon-ui/src/styles/beacon.css', import.meta.url),
 );
 const css = readFileSync(cssPath, 'utf8');
 
@@ -46,7 +46,7 @@ function block(selector) {
 
 function tokens(body) {
   const map = {};
-  for (const [, name, value] of body.matchAll(/--au-color-([\w-]+):\s*(#[0-9a-f]{6})\s*;/gi))
+  for (const [, name, value] of body.matchAll(/--bc-color-([\w-]+):\s*(#[0-9a-f]{6})\s*;/gi))
     map[name] = value;
   return map;
 }
@@ -67,13 +67,13 @@ function ratio(a, b) {
 const light = tokens(block(':root {'));
 const themes = {
   light,
-  dark: { ...light, ...tokens(block(":root[data-au-theme='dark']")) },
+  dark: { ...light, ...tokens(block(":root[data-bc-theme='dark']")) },
 };
 
 let failures = 0;
 
 // The dark palette is declared twice (explicit opt-in + prefers-color-scheme). Keep them identical.
-const explicitDark = tokens(block(":root[data-au-theme='dark']"));
+const explicitDark = tokens(block(":root[data-bc-theme='dark']"));
 const mediaStart = css.indexOf('@media (prefers-color-scheme: dark)');
 const mediaDark = tokens(
   css.slice(css.indexOf('{', css.indexOf('{', mediaStart) + 1) + 1, css.indexOf('}', mediaStart)),
@@ -81,7 +81,7 @@ const mediaDark = tokens(
 for (const name of new Set([...Object.keys(explicitDark), ...Object.keys(mediaDark)])) {
   if (explicitDark[name] !== mediaDark[name]) {
     console.log(
-      `✗ dark token --au-color-${name} differs: explicit ${explicitDark[name]} vs media ${mediaDark[name]}`,
+      `✗ dark token --bc-color-${name} differs: explicit ${explicitDark[name]} vs media ${mediaDark[name]}`,
     );
     failures++;
   }
@@ -90,7 +90,7 @@ for (const [theme, t] of Object.entries(themes)) {
   console.log(`\n${theme} theme`);
   for (const [fg, bg, min, label] of PAIRS) {
     if (!t[fg] || !t[bg]) {
-      console.log(`  ✗ missing token --au-color-${!t[fg] ? fg : bg}`);
+      console.log(`  ✗ missing token --bc-color-${!t[fg] ? fg : bg}`);
       failures++;
       continue;
     }

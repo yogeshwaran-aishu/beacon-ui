@@ -1,0 +1,46 @@
+{
+  "name": "ngx-beacon-ui",
+  "version": "0.1.0",
+  "description": "Accessible, themeable Angular component library: data grid, date picker, toast, modal and form controls.",
+  "keywords": [
+    "angular",
+    "components",
+    "design-system",
+    "ui",
+    "accessibility",
+    "a11y",
+    "data-grid",
+    "datepicker",
+    "signals"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/OWNER/beacon-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OWNER/beacon-ui.git",
+    "directory": "projects/ngx-beacon-ui"
+  },
+  "bugs": {
+    "url": "https://github.com/OWNER/beacon-ui/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "peerDependencies": {
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/forms": "^22.0.0",
+    "rxjs": "^7.4.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./src/public-api.ts",
+    "./styles/beacon.css": "./styles/beacon.css"
+  }
+}

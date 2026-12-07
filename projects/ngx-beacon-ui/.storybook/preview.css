@@ -1,0 +1,9 @@
+body {
+  margin: 0;
+  background: var(--bc-color-bg);
+  color: var(--bc-color-text);
+  font-family: var(--bc-font-family);
+}
+.sb-show-main.sb-main-padded {
+  padding: 2rem;
+}

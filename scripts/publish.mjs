@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Publishes the built package (dist/ngx-aurora-ui) to npm if its version is not
+ * Publishes the built package (dist/ngx-beacon-ui) to npm if its version is not
  * on the registry yet, then creates the git tag. Called by the Changesets
  * GitHub Action after a "Version Packages" PR is merged; safe to run on every
  * push because already-published versions are skipped.
@@ -8,7 +8,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
-const dist = new URL('../dist/ngx-aurora-ui/', import.meta.url);
+const dist = new URL('../dist/ngx-beacon-ui/', import.meta.url);
 const { name, version } = JSON.parse(readFileSync(new URL('package.json', dist), 'utf8'));
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { stdio: 'inherit', ...opts });
 
@@ -33,5 +33,5 @@ run(
     cwd: dist,
   },
 );
-// `changeset tag` prints "New tag: ngx-aurora-ui@x.y.z", which the Changesets action turns into a GitHub release.
+// `changeset tag` prints "New tag: ngx-beacon-ui@x.y.z", which the Changesets action turns into a GitHub release.
 run('npx', ['changeset', 'tag']);

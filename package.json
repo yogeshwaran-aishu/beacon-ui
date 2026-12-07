@@ -1,7 +1,7 @@
 {
-  "name": "aurora-ui-workspace",
+  "name": "beacon-ui-workspace",
   "version": "0.0.0",
-  "description": "Workspace for ngx-aurora-ui, an accessible, themeable Angular component library.",
+  "description": "Workspace for ngx-beacon-ui, an accessible, themeable Angular component library.",
   "license": "MIT",
   "private": true,
   "packageManager": "npm@11.19.1",
@@ -9,23 +9,23 @@
     "node": ">=22.12.0"
   },
   "workspaces": [
-    "projects/ngx-aurora-ui"
+    "projects/ngx-beacon-ui"
   ],
   "scripts": {
     "start": "npm run storybook",
-    "build": "ng build ngx-aurora-ui",
-    "watch": "ng build ngx-aurora-ui --watch --configuration development",
-    "test": "ng test ngx-aurora-ui",
-    "test:ci": "ng test ngx-aurora-ui --watch=false --coverage",
+    "build": "ng build ngx-beacon-ui",
+    "watch": "ng build ngx-beacon-ui --watch --configuration development",
+    "test": "ng test ngx-beacon-ui",
+    "test:ci": "ng test ngx-beacon-ui --watch=false --coverage",
     "lint": "ng lint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check:contrast": "node scripts/check-contrast.mjs",
-    "storybook": "ng run ngx-aurora-ui:storybook",
-    "build-storybook": "ng run ngx-aurora-ui:build-storybook",
+    "storybook": "ng run ngx-beacon-ui:storybook",
+    "build-storybook": "ng run ngx-beacon-ui:build-storybook",
     "verify": "npm run lint && npm run check:contrast && npm run test:ci && npm run build && npm run build-storybook",
     "changeset": "changeset",
-    "version-packages": "changeset version && prettier --write projects/ngx-aurora-ui/CHANGELOG.md",
+    "version-packages": "changeset version && prettier --write projects/ngx-beacon-ui/CHANGELOG.md",
     "release": "npm run build && node scripts/publish.mjs",
     "setup:repo": "node scripts/set-repo-owner.mjs"
   },

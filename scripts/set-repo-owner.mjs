@@ -14,8 +14,8 @@ if (!owner || !/^[A-Za-z0-9-]+$/.test(owner)) {
 
 const files = [
   'README.md',
-  'projects/ngx-aurora-ui/package.json',
-  'projects/ngx-aurora-ui/README.md',
+  'projects/ngx-beacon-ui/package.json',
+  'projects/ngx-beacon-ui/README.md',
   'CONTRIBUTING.md',
 ];
 for (const file of files) {

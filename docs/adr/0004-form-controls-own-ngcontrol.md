@@ -10,7 +10,7 @@ its own `FormControl`, so it can't show validation errors, and every consumer wr
 
 ## Decision
 
-`AuControlBase` injects `NgControl` (`{ self: true, optional: true }`) and sets `ngControl.valueAccessor = this`.
+`BcControlBase` injects `NgControl` (`{ self: true, optional: true }`) and sets `ngControl.valueAccessor = this`.
 It subscribes to `control.events` (Angular's unified control-event stream) and mirrors validity, touched state
 and errors into signals. Errors become messages through a precedence chain:
 
@@ -18,8 +18,8 @@ and errors into signals. Errors become messages through a precedence chain:
 
 ## Consequences
 
-- `<au-text-field label="Email" [formControl]="email" />` shows "Email is required." after blur with no extra markup.
+- `<bc-text-field label="Email" [formControl]="email" />` shows "Email is required." after blur with no extra markup.
 - `required` is detected from `Validators.required`, so the asterisk and `required` attribute stay in sync.
 - Controls also work without `@angular/forms` through `[(value)]` (`model()` signals).
 - Error text is linked with `aria-describedby`, and the input gets `aria-invalid`.
-- The date picker contributes its own validators (`auDateParse`, `auDateMin`, `auDateMax`) through the same hook.
+- The date picker contributes its own validators (`bcDateParse`, `bcDateMin`, `bcDateMax`) through the same hook.

@@ -10,7 +10,7 @@ cell navigation, and a custom focus model. A plain `<table>` is a _static struct
 
 ## Decision
 
-`AuDataGrid` renders a semantic `<table>` with `<caption>`, `scope="col"` headers, and `aria-sort`. Every
+`BcDataGrid` renders a semantic `<table>` with `<caption>`, `scope="col"` headers, and `aria-sort`. Every
 interactive part is a native control: sort headers are `<button>`s, selection uses checkboxes or radios, and
 page size uses a `<select>`.
 

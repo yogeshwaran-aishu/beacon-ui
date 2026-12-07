@@ -10,13 +10,13 @@ at runtime without shipping every theme.
 
 ## Decision
 
-All visual decisions are **design tokens** exposed as CSS custom properties (`--au-*`) in one stylesheet,
-`ngx-aurora-ui/styles/aurora.css`. Components only read tokens; they never hard-code colours, spacing or radii.
-Dark mode is a second set of token values, selected by `[data-au-theme]` or `prefers-color-scheme`.
+All visual decisions are **design tokens** exposed as CSS custom properties (`--bc-*`) in one stylesheet,
+`ngx-beacon-ui/styles/beacon.css`. Components only read tokens; they never hard-code colours, spacing or radii.
+Dark mode is a second set of token values, selected by `[data-bc-theme]` or `prefers-color-scheme`.
 
 ## Consequences
 
-- Runtime switching is one attribute change (`AuThemeService`), with no re-render.
+- Runtime switching is one attribute change (`BcThemeService`), with no re-render.
 - Themes can be scoped to any subtree because custom properties inherit.
 - Works with plain CSS, Tailwind, Sass, or anything else.
 - No compile-time checking of token names, so a typo fails silently. Mitigation: the token list is

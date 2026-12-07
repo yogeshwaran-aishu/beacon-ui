@@ -8,7 +8,7 @@
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
     "paths": {
-      "ngx-aurora-ui": ["./dist/ngx-aurora-ui"]
+      "ngx-beacon-ui": ["./dist/ngx-beacon-ui"]
     },
     "skipLibCheck": true,
     "isolatedModules": true,
@@ -25,10 +25,10 @@
   "files": [],
   "references": [
     {
-      "path": "./projects/ngx-aurora-ui/tsconfig.lib.json"
+      "path": "./projects/ngx-beacon-ui/tsconfig.lib.json"
     },
     {
-      "path": "./projects/ngx-aurora-ui/tsconfig.spec.json"
+      "path": "./projects/ngx-beacon-ui/tsconfig.spec.json"
     }
   ]
 }

@@ -10,8 +10,8 @@ these subtly wrong, especially _inert background_ for screen-reader virtual curs
 
 ## Decision
 
-`AuModal` wraps a native `<dialog>` opened with `showModal()`. `AuModalService` creates a host component
-attached to `ApplicationRef` and renders the caller's component inside the same `AuModal`, so declarative
+`BcModal` wraps a native `<dialog>` opened with `showModal()`. `BcModalService` creates a host component
+attached to `ApplicationRef` and renders the caller's component inside the same `BcModal`, so declarative
 and programmatic modals share one implementation.
 
 ## Consequences

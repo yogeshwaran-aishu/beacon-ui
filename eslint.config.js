@@ -25,7 +25,7 @@ module.exports = defineConfig([
         'error',
         {
           type: 'attribute',
-          prefix: 'au',
+          prefix: 'bc',
           style: 'camelCase',
         },
       ],
@@ -33,7 +33,7 @@ module.exports = defineConfig([
         'error',
         {
           type: 'element',
-          prefix: 'au',
+          prefix: 'bc',
           style: 'kebab-case',
         },
       ],

@@ -9,7 +9,7 @@ API by accident when anything in `src/lib` can be imported.
 
 ## Decision
 
-- The **only** public API is what `projects/ngx-aurora-ui/src/public-api.ts` exports. Package `exports` stop deep imports.
+- The **only** public API is what `projects/ngx-beacon-ui/src/public-api.ts` exports. Package `exports` stop deep imports.
 - Every PR that changes the library adds a **changeset** that declares `patch` / `minor` / `major` and a
   user-facing note. CI fails a PR that changes the package without one.
 - On `main`, the Changesets action keeps a "Version Packages" PR open. Merging it bumps the version, writes

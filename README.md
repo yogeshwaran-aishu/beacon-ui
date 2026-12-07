@@ -1,18 +1,18 @@
-# Aurora UI
+# Beacon UI
 
 **Accessible, themeable Angular components, built on signals.**
 
-[![CI](https://github.com/OWNER/aurora-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/aurora-ui/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/ngx-aurora-ui.svg)](https://www.npmjs.com/package/ngx-aurora-ui)
-[![Storybook](https://img.shields.io/badge/docs-storybook-ff4785.svg)](https://OWNER.github.io/aurora-ui/)
+[![CI](https://github.com/OWNER/beacon-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/beacon-ui/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/ngx-beacon-ui.svg)](https://www.npmjs.com/package/ngx-beacon-ui)
+[![Storybook](https://img.shields.io/badge/docs-storybook-ff4785.svg)](https://OWNER.github.io/beacon-ui/)
 [![WCAG 2.2 AA](https://img.shields.io/badge/a11y-WCAG%202.2%20AA-4338ca.svg)](#accessibility)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-`ngx-aurora-ui` is a publishable Angular 22 component library: a **data grid**, **date picker**, **toast**, **modal**, and
+`ngx-beacon-ui` is a publishable Angular 22 component library: a **data grid**, **date picker**, **toast**, **modal**, and
 **form controls**. It comes with Storybook docs, axe-core accessibility tests, CSS-variable theming, and automated
 semantic-versioned releases to npm.
 
-**[Live Storybook →](https://OWNER.github.io/aurora-ui/)**
+**[Live Storybook →](https://OWNER.github.io/beacon-ui/)**
 
 ---
 
@@ -20,36 +20,36 @@ semantic-versioned releases to npm.
 
 | Component     | Selector / API                                                   | Highlights                                                                                                                                  |
 | ------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data grid     | `<au-data-grid>` + `ng-template[auCell]`                         | Sort, quick filter, pagination, single/multi select, custom cells, **server-side mode**, `aria-sort`, live result announcements             |
-| Date picker   | `<au-date-picker>`, `<au-calendar>`                              | Type or pick; WAI-ARIA APG dialog pattern; full keyboard grid; min/max/`dateFilter`; locale and first-day-of-week; built-in form validators |
-| Toast         | `AuToastService`                                                 | `success / info / warning / error`; polite vs assertive live regions; pause on hover/focus; actions; `provideAuToast()` config              |
-| Modal         | `<au-modal>`, `AuModalService`                                   | Native `<dialog>`; `[(open)]` or `open(Component, { data })` → `afterClosed`; `confirm()` helper                                            |
-| Form controls | `<au-text-field>`, `<au-select>`, `<au-checkbox>`, `<au-switch>` | `ControlValueAccessor`; automatic, touched-aware error messages; `[(value)]` without forms                                                  |
-| Button        | `button[auButton]`, `a[auButton]`                                | Native element semantics; variants, sizes, loading, icon-only                                                                               |
-| Theme         | `AuThemeService`, `aurora.css`                                   | Light / dark / system, brand overrides through CSS custom properties                                                                        |
+| Data grid     | `<bc-data-grid>` + `ng-template[bcCell]`                         | Sort, quick filter, pagination, single/multi select, custom cells, **server-side mode**, `aria-sort`, live result announcements             |
+| Date picker   | `<bc-date-picker>`, `<bc-calendar>`                              | Type or pick; WAI-ARIA APG dialog pattern; full keyboard grid; min/max/`dateFilter`; locale and first-day-of-week; built-in form validators |
+| Toast         | `BcToastService`                                                 | `success / info / warning / error`; polite vs assertive live regions; pause on hover/focus; actions; `provideAuToast()` config              |
+| Modal         | `<bc-modal>`, `BcModalService`                                   | Native `<dialog>`; `[(open)]` or `open(Component, { data })` → `afterClosed`; `confirm()` helper                                            |
+| Form controls | `<bc-text-field>`, `<bc-select>`, `<bc-checkbox>`, `<bc-switch>` | `ControlValueAccessor`; automatic, touched-aware error messages; `[(value)]` without forms                                                  |
+| Button        | `button[bcButton]`, `a[bcButton]`                                | Native element semantics; variants, sizes, loading, icon-only                                                                               |
+| Theme         | `BcThemeService`, `beacon.css`                                   | Light / dark / system, brand overrides through CSS custom properties                                                                        |
 
 ## Quick start
 
 ```bash
-npm install ngx-aurora-ui
+npm install ngx-beacon-ui
 ```
 
 ```css
 /* src/styles.css */
-@import 'ngx-aurora-ui/styles/aurora.css';
+@import 'ngx-beacon-ui/styles/beacon.css';
 ```
 
 ```ts
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
-  AuButton,
-  AuColumn,
-  AuDataGrid,
-  AuDatePicker,
-  AuModalService,
-  AuToastService,
-} from 'ngx-aurora-ui';
+  BcButton,
+  BcColumn,
+  BcDataGrid,
+  BcDatePicker,
+  BcModalService,
+  BcToastService,
+} from 'ngx-beacon-ui';
 
 interface User {
   id: number;
@@ -58,11 +58,11 @@ interface User {
 }
 
 @Component({
-  imports: [AuButton, AuDataGrid, AuDatePicker, ReactiveFormsModule],
+  imports: [BcButton, BcDataGrid, BcDatePicker, ReactiveFormsModule],
   template: `
-    <au-date-picker label="Start date" [formControl]="start" />
+    <bc-date-picker label="Start date" [formControl]="start" />
 
-    <au-data-grid
+    <bc-data-grid
       caption="Users"
       filterable
       selectionMode="multiple"
@@ -72,20 +72,20 @@ interface User {
       [(selection)]="selected"
     />
 
-    <button auButton variant="danger" [disabled]="!selected().length" (click)="remove()">
+    <button bcButton variant="danger" [disabled]="!selected().length" (click)="remove()">
       Delete {{ selected().length }} users
     </button>
   `,
 })
 export class UsersPage {
-  private readonly modal = inject(AuModalService);
-  private readonly toast = inject(AuToastService);
+  private readonly modal = inject(BcModalService);
+  private readonly toast = inject(BcToastService);
 
   start = new FormControl<Date | null>(null, Validators.required);
   users = signal<User[]>([]);
   selected = signal<User[]>([]);
   byId = (u: User) => u.id;
-  columns: AuColumn<User>[] = [
+  columns: BcColumn<User>[] = [
     { key: 'name', header: 'Name', sortable: true },
     { key: 'email', header: 'Email' },
   ];
@@ -111,23 +111,23 @@ bootstrapApplication(App, {
 
 ## Theming
 
-Every component reads design tokens such as `--au-color-primary`, `--au-radius-md` and `--au-space-4`. A brand theme is a
+Every component reads design tokens such as `--bc-color-primary`, `--bc-radius-md` and `--bc-space-4`. A brand theme is a
 handful of overrides, and dark mode is a second set of values:
 
 ```css
 :root {
-  --au-color-primary: #0f766e;
-  --au-color-primary-hover: #115e59;
-  --au-radius-md: 4px;
+  --bc-color-primary: #0f766e;
+  --bc-color-primary-hover: #115e59;
+  --bc-radius-md: 4px;
 }
-:root[data-au-theme='dark'] {
-  --au-color-primary: #5eead4;
-  --au-color-on-primary: #042f2e;
+:root[data-bc-theme='dark'] {
+  --bc-color-primary: #5eead4;
+  --bc-color-on-primary: #042f2e;
 }
 ```
 
 ```ts
-inject(AuThemeService).setTheme('dark'); // 'light' | 'dark' | 'system'
+inject(BcThemeService).setTheme('dark'); // 'light' | 'dark' | 'system'
 ```
 
 See the **Theming** page in Storybook for the full token reference.
@@ -146,10 +146,10 @@ Accessibility is a release gate, not a nice-to-have:
 ## Repository layout
 
 ```
-aurora-ui/
-├─ projects/ngx-aurora-ui/          ← the publishable library
+beacon-ui/
+├─ projects/ngx-beacon-ui/          ← the publishable library
 │  ├─ src/lib/<component>/           component, spec (behaviour + axe), stories
-│  ├─ src/styles/aurora.css          design tokens (shipped as ngx-aurora-ui/styles/aurora.css)
+│  ├─ src/styles/beacon.css          design tokens (shipped as ngx-beacon-ui/styles/beacon.css)
 │  ├─ src/docs/*.mdx                 Storybook docs pages
 │  ├─ src/public-api.ts              the public API contract
 │  └─ .storybook/                    Storybook config (theme toolbar, a11y addon)
@@ -174,7 +174,7 @@ npm run verify         # everything CI runs: lint, contrast, tests + coverage, b
 
 | Script                    | What it does                                                                             |
 | ------------------------- | ---------------------------------------------------------------------------------------- |
-| `npm run build`           | Builds the library to `dist/ngx-aurora-ui` (Angular Package Format, partial compilation) |
+| `npm run build`           | Builds the library to `dist/ngx-beacon-ui` (Angular Package Format, partial compilation) |
 | `npm run test:ci`         | Runs the tests once, with coverage                                                       |
 | `npm run lint`            | ESLint with angular-eslint (including template accessibility rules)                      |
 | `npm run check:contrast`  | Checks token contrast against WCAG 2.2 AA                                                |
@@ -194,7 +194,7 @@ See [ADR 0005](docs/adr/0005-changesets-and-semver.md) for what counts as a brea
 ## Publishing your fork
 
 1. Push this repo to GitHub, then run `npm run setup:repo -- <your-github-name>` to fill in the URLs.
-2. **npm:** if `ngx-aurora-ui` is taken by then, rename the package in `projects/ngx-aurora-ui/package.json`. Then either
+2. **npm:** if `ngx-beacon-ui` is taken by then, rename the package in `projects/ngx-beacon-ui/package.json`. Then either
    configure [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers) for `.github/workflows/release.yml` (recommended,
    no secret needed), or add an `NPM_TOKEN` repository secret (an npm automation token).
 3. **Storybook:** in _Settings → Pages_, set **Source = GitHub Actions**. Each push to `main` deploys the docs.

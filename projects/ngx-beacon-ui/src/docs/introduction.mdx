@@ -1,0 +1,48 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Beacon UI
+
+An accessible, themeable component library for **Angular 22**, built on signals and standalone components.
+
+| Component         | Highlights                                                                                      |
+| ----------------- | ----------------------------------------------------------------------------------------------- |
+| **Data grid**     | Sort, quick filter, pagination, single/multi selection, custom cell templates, server-side mode |
+| **Date picker**   | Type or pick, WAI-ARIA APG dialog pattern, min/max/filter, locale-aware, form validators        |
+| **Toast**         | Service API, polite/assertive live regions, pause on hover/focus, actions                       |
+| **Modal**         | Native `<dialog>`, declarative `[(open)]` or `BcModalService.open()` / `confirm()`              |
+| **Form controls** | Text field, select, checkbox, switch: `ControlValueAccessor`, automatic error messages          |
+| **Button**        | Attribute component on native `<button>` / `<a>`                                                |
+
+## Install
+
+```bash
+npm install ngx-beacon-ui
+```
+
+Import the design tokens once, in your global stylesheet:
+
+```css
+@import 'ngx-beacon-ui/styles/beacon.css';
+```
+
+Then import components where you use them:
+
+```ts
+import { BcButton, BcDataGrid, BcDatePicker } from 'ngx-beacon-ui';
+
+@Component({
+  imports: [BcButton, BcDataGrid, BcDatePicker],
+  template: `<button bcButton (click)="save()">Save</button>`,
+})
+export class SettingsPage {}
+```
+
+## Principles
+
+1. **Native first.** Real `<button>`, `<table>`, `<select>` and `<dialog>` elements, so browsers and assistive tech do the heavy lifting.
+2. **Accessible by default.** Every component is tested with axe-core in CI, and every story is checked again in the browser by the a11y addon (see the _Accessibility_ panel).
+3. **Themeable with CSS variables.** No Sass build step, no `::ng-deep`. Change a token and every component follows.
+4. **Signals all the way.** Inputs, models and state are signals; components are `OnPush` and zoneless-ready.
+5. **Small public API.** Anything not exported from `public-api.ts` is internal. Releases follow semantic versioning.
