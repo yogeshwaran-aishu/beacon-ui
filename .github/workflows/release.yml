@@ -37,6 +37,9 @@ jobs:
           commit: 'chore: version packages'
           title: 'chore: version packages'
           createGithubReleases: true
+          # Commit through the GitHub API so the bot's commits are signed (verified),
+          # which repository rules requiring signed commits need.
+          commitMode: github-api
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Not needed if you configure npm Trusted Publishing for this repo (recommended).
