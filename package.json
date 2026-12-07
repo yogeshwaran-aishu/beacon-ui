@@ -51,7 +51,7 @@
     "@storybook/addon-a11y": "^11.0.3",
     "@storybook/addon-docs": "^11.0.3",
     "@storybook/angular-vite": "^11.0.3",
-    "@types/node": "^22",
+    "@types/node": "^26",
     "@vitest/coverage-v8": "^5.1.2",
     "angular-eslint": "22.8.0",
     "axe-core": "^4.11.0",
