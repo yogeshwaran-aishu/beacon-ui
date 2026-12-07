@@ -1,0 +1,176 @@
+/*
+ * Aurora UI — design tokens
+ * ---------------------------------------------------------------------------
+ * Import once in your application's global stylesheet:
+ *
+ *   @import 'ngx-aurora-ui/styles/aurora.css';
+ *
+ * Every component reads its colours, spacing, radii and motion from these
+ * custom properties, so a brand theme is just a set of overrides:
+ *
+ *   :root { --au-color-primary: #0f766e; --au-radius-md: 2px; }
+ *
+ * Colour pairs are checked for WCAG 2.2 AA contrast in CI
+ * (see scripts/check-contrast.mjs).
+ */
+
+:root {
+  /* Typography */
+  --au-font-family:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --au-font-size-sm: 0.8125rem;
+  --au-font-size-md: 0.9375rem;
+  --au-font-size-lg: 1.125rem;
+  --au-font-size-xl: 1.375rem;
+  --au-font-weight-regular: 400;
+  --au-font-weight-medium: 500;
+  --au-font-weight-bold: 650;
+  --au-line-height: 1.5;
+
+  /* Spacing scale (4px base) */
+  --au-space-1: 0.25rem;
+  --au-space-2: 0.5rem;
+  --au-space-3: 0.75rem;
+  --au-space-4: 1rem;
+  --au-space-5: 1.5rem;
+  --au-space-6: 2rem;
+
+  /* Shape */
+  --au-radius-sm: 4px;
+  --au-radius-md: 8px;
+  --au-radius-lg: 14px;
+  --au-radius-full: 999px;
+
+  /* Control sizing */
+  --au-control-height-sm: 2rem;
+  --au-control-height-md: 2.5rem;
+  --au-control-height-lg: 3rem;
+
+  /* Motion */
+  --au-duration-fast: 120ms;
+  --au-duration-normal: 200ms;
+  --au-easing: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layering */
+  --au-z-popover: 1000;
+  --au-z-modal: 1100;
+  --au-z-toast: 1200;
+
+  /* Colour — light (default) */
+  color-scheme: light;
+  --au-color-bg: #ffffff;
+  --au-color-surface: #ffffff;
+  --au-color-surface-muted: #f5f5f4;
+  --au-color-surface-hover: #f0efee;
+  --au-color-text: #1c1917;
+  --au-color-text-muted: #57534e;
+  --au-color-border: #e7e5e4;
+  --au-color-border-strong: #78716c;
+  --au-color-primary: #4338ca;
+  --au-color-primary-hover: #3730a3;
+  --au-color-on-primary: #ffffff;
+  --au-color-primary-subtle: #eef2ff;
+  --au-color-danger: #b91c1c;
+  --au-color-danger-hover: #991b1b;
+  --au-color-on-danger: #ffffff;
+  --au-color-danger-subtle: #fef2f2;
+  --au-color-success: #15803d;
+  --au-color-success-subtle: #f0fdf4;
+  --au-color-warning: #a16207;
+  --au-color-warning-subtle: #fefce8;
+  --au-color-info: #0369a1;
+  --au-color-info-subtle: #f0f9ff;
+  --au-color-focus: #4338ca;
+  --au-color-backdrop: rgb(12 10 9 / 0.5);
+
+  --au-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.08);
+  --au-shadow-md: 0 4px 12px rgb(0 0 0 / 0.1), 0 2px 4px rgb(0 0 0 / 0.06);
+  --au-shadow-lg: 0 20px 40px rgb(0 0 0 / 0.18), 0 4px 12px rgb(0 0 0 / 0.08);
+
+  --au-focus-ring: 0 0 0 2px var(--au-color-surface), 0 0 0 4px var(--au-color-focus);
+}
+
+/* Dark theme: explicit opt-in … */
+:root[data-au-theme='dark'] {
+  color-scheme: dark;
+  --au-color-bg: #0c0a09;
+  --au-color-surface: #1c1917;
+  --au-color-surface-muted: #292524;
+  --au-color-surface-hover: #312d2a;
+  --au-color-text: #fafaf9;
+  --au-color-text-muted: #a8a29e;
+  --au-color-border: #3a3633;
+  --au-color-border-strong: #a8a29e;
+  --au-color-primary: #a5b4fc;
+  --au-color-primary-hover: #c7d2fe;
+  --au-color-on-primary: #1e1b4b;
+  --au-color-primary-subtle: #262350;
+  --au-color-danger: #fca5a5;
+  --au-color-danger-hover: #fecaca;
+  --au-color-on-danger: #450a0a;
+  --au-color-danger-subtle: #3b1414;
+  --au-color-success: #86efac;
+  --au-color-success-subtle: #12301c;
+  --au-color-warning: #fde047;
+  --au-color-warning-subtle: #332b0a;
+  --au-color-info: #7dd3fc;
+  --au-color-info-subtle: #0c2a3d;
+  --au-color-focus: #a5b4fc;
+  --au-color-backdrop: rgb(0 0 0 / 0.65);
+  --au-shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
+  --au-shadow-lg: 0 20px 40px rgb(0 0 0 / 0.6);
+}
+
+/* … or follow the OS when no explicit theme is set. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-au-theme]),
+  :root[data-au-theme='system'] {
+    color-scheme: dark;
+    --au-color-bg: #0c0a09;
+    --au-color-surface: #1c1917;
+    --au-color-surface-muted: #292524;
+    --au-color-surface-hover: #312d2a;
+    --au-color-text: #fafaf9;
+    --au-color-text-muted: #a8a29e;
+    --au-color-border: #3a3633;
+    --au-color-border-strong: #a8a29e;
+    --au-color-primary: #a5b4fc;
+    --au-color-primary-hover: #c7d2fe;
+    --au-color-on-primary: #1e1b4b;
+    --au-color-primary-subtle: #262350;
+    --au-color-danger: #fca5a5;
+    --au-color-danger-hover: #fecaca;
+    --au-color-on-danger: #450a0a;
+    --au-color-danger-subtle: #3b1414;
+    --au-color-success: #86efac;
+    --au-color-success-subtle: #12301c;
+    --au-color-warning: #fde047;
+    --au-color-warning-subtle: #332b0a;
+    --au-color-info: #7dd3fc;
+    --au-color-info-subtle: #0c2a3d;
+    --au-color-focus: #a5b4fc;
+    --au-color-backdrop: rgb(0 0 0 / 0.65);
+    --au-shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
+    --au-shadow-lg: 0 20px 40px rgb(0 0 0 / 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --au-duration-fast: 0ms;
+    --au-duration-normal: 0ms;
+  }
+}
+
+/* Utilities shipped with the tokens */
+.au-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}

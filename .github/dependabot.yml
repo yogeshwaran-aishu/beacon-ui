@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      angular:
+        patterns: ['@angular/*', '@angular-devkit/*', 'angular-eslint']
+      storybook:
+        patterns: ['storybook', '@storybook/*', 'eslint-plugin-storybook']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

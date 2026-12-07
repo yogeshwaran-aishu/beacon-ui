@@ -1,0 +1,66 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Theming" />
+
+# Theming
+
+Components read **design tokens**, which are CSS custom properties defined in `aurora.css`. A theme is just a set of overrides.
+
+## Light, dark and system
+
+The tokens follow the OS colour scheme by default. To force a theme, set `data-au-theme` on `<html>`, or use the service:
+
+```ts
+import { AuThemeService } from 'ngx-aurora-ui';
+
+export class ThemeToggle {
+  private readonly theme = inject(AuThemeService);
+  toggle() {
+    this.theme.toggle(); // 'light' | 'dark' | 'system' via setTheme()
+  }
+}
+```
+
+Try the **Theme** switcher in the toolbar above.
+
+## Brand themes
+
+```css
+/* styles.css */
+@import 'ngx-aurora-ui/styles/aurora.css';
+
+:root {
+  --au-color-primary: #0f766e;
+  --au-color-primary-hover: #115e59;
+  --au-color-primary-subtle: #f0fdfa;
+  --au-radius-md: 4px;
+  --au-font-family: 'Inter', system-ui, sans-serif;
+}
+
+:root[data-au-theme='dark'] {
+  --au-color-primary: #5eead4;
+  --au-color-on-primary: #042f2e;
+}
+```
+
+You can scope a theme to part of the page too, because custom properties inherit:
+
+```html
+<section style="--au-color-primary: #be185d">…</section>
+```
+
+## Token reference
+
+| Group          | Tokens                                                                                                          |
+| -------------- | --------------------------------------------------------------------------------------------------------------- |
+| Colour         | `--au-color-{bg, surface, surface-muted, surface-hover, text, text-muted, border, border-strong}`               |
+| Brand / status | `--au-color-{primary, primary-hover, on-primary, primary-subtle, danger, success, warning, info}` (+ `-subtle`) |
+| Typography     | `--au-font-family`, `--au-font-size-{sm, md, lg, xl}`, `--au-font-weight-{regular, medium, bold}`               |
+| Spacing        | `--au-space-1` … `--au-space-6` (4px base)                                                                      |
+| Shape          | `--au-radius-{sm, md, lg, full}`, `--au-control-height-{sm, md, lg}`                                            |
+| Elevation      | `--au-shadow-{sm, md, lg}`, `--au-focus-ring`                                                                   |
+| Motion         | `--au-duration-{fast, normal}`, `--au-easing` (set to 0ms under `prefers-reduced-motion`)                       |
+
+## Contrast guarantee
+
+`npm run check:contrast` checks every foreground/background pair the components render, in both themes, against WCAG 2.2 AA (4.5:1 for text, 3:1 for UI parts). CI fails if an override breaks it.
