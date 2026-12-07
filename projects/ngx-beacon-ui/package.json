@@ -24,8 +24,7 @@
     "url": "https://github.com/yogeshwaran-aishu/beacon-ui/issues"
   },
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "access": "public"
   },
   "peerDependencies": {
     "@angular/common": "^22.0.0",
