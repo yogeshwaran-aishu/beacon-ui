@@ -2,9 +2,9 @@
 
 **Accessible, themeable Angular components, built on signals.**
 
-[![CI](https://github.com/OWNER/beacon-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/beacon-ui/actions/workflows/ci.yml)
+[![CI](https://github.com/yogeshwaran-aishu/beacon-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/yogeshwaran-aishu/beacon-ui/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/ngx-beacon-ui.svg)](https://www.npmjs.com/package/ngx-beacon-ui)
-[![Storybook](https://img.shields.io/badge/docs-storybook-ff4785.svg)](https://OWNER.github.io/beacon-ui/)
+[![Storybook](https://img.shields.io/badge/docs-storybook-ff4785.svg)](https://yogeshwaran-aishu.github.io/beacon-ui/)
 [![WCAG 2.2 AA](https://img.shields.io/badge/a11y-WCAG%202.2%20AA-4338ca.svg)](#accessibility)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -12,7 +12,7 @@
 **form controls**. It comes with Storybook docs, axe-core accessibility tests, CSS-variable theming, and automated
 semantic-versioned releases to npm.
 
-**[Live Storybook →](https://OWNER.github.io/beacon-ui/)**
+**[Live Storybook →](https://yogeshwaran-aishu.github.io/beacon-ui/)**
 
 ---
 

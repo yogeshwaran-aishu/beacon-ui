@@ -14,14 +14,14 @@
     "signals"
   ],
   "license": "MIT",
-  "homepage": "https://github.com/OWNER/beacon-ui#readme",
+  "homepage": "https://github.com/yogeshwaran-aishu/beacon-ui#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OWNER/beacon-ui.git",
+    "url": "git+https://github.com/yogeshwaran-aishu/beacon-ui.git",
     "directory": "projects/ngx-beacon-ui"
   },
   "bugs": {
-    "url": "https://github.com/OWNER/beacon-ui/issues"
+    "url": "https://github.com/yogeshwaran-aishu/beacon-ui/issues"
   },
   "publishConfig": {
     "access": "public",

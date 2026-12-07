@@ -5,7 +5,7 @@ Thanks for helping! This guide covers the workflow and the quality bar every com
 ## Setup
 
 ```bash
-git clone https://github.com/OWNER/beacon-ui.git
+git clone https://github.com/yogeshwaran-aishu/beacon-ui.git
 cd beacon-ui
 npm install
 npm start   # Storybook on :6006

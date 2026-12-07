@@ -5,7 +5,7 @@ Accessible, themeable Angular components built on signals: a **data grid**, **da
 - Angular 22, standalone components, `OnPush`, zoneless-ready
 - WCAG 2.2 AA: native elements, WAI-ARIA APG patterns, axe-tested
 - Theming with CSS custom properties, including light, dark and system modes
-- Docs and live examples: https://OWNER.github.io/beacon-ui/
+- Docs and live examples: https://yogeshwaran-aishu.github.io/beacon-ui/
 
 ## Install
 
